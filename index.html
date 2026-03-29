@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMPIRE SHOTS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --surface: #0f0f0f;
+    --surface2: #161616;
+    --border: #1e1e1e;
+    --accent: #e8c87a;
+    --accent2: #c9a84c;
+    --text: #f0ece4;
+    --muted: #5a5650;
+    --red: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+  }
+  .logo span {
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-top: -4px;
+  }
+
+  nav { display: flex; align-items: center; gap: 32px; }
+
+  .nav-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s;
+    border: none;
+    background: none;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--text); }
+
+  .btn-upload-header {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #080808;
+    border: none;
+    padding: 9px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-upload-header:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    padding: 140px 48px 80px;
+  }
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+  }
+  .hero-title em { color: var(--accent); font-style: normal; display: block; }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 380px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* FILTERS */
+  .filters-bar {
+    padding: 0 48px 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-chip.active { background: var(--accent); border-color: var(--accent); color: #080808; font-weight: 700; }
+  .sort-select {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 16px;
+    cursor: pointer;
+    appearance: none;
+    outline: none;
+  }
+
+  /* GALLERY */
+  .gallery {
+    padding: 0 48px 80px;
+    columns: 4 280px;
+    column-gap: 12px;
+  }
+  .photo-card {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--surface);
+    animation: fadeUp 0.5s both;
+  }
+  .photo-card img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s;
+    filter: brightness(0.9) saturate(1.1);
+  }
+  .photo-card:hover img { transform: scale(1.04); filter: brightness(1) saturate(1.2); }
+
+  .photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+  }
+  .photo-card:hover .photo-overlay { opacity: 1; }
+  .photo-car-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+  .photo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .photo-author {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .photo-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    padding: 3px 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid;
+  }
+  .tag-shader { color: #7eb8f7; border-color: #7eb8f7; }
+  .tag-vanilla { color: var(--accent); border-color: var(--accent); }
+  .tag-ai { color: #a78bfa; border-color: #a78bfa; }
+
+  .photo-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .photo-card:hover .photo-actions { opacity: 1; transform: translateY(0); }
+  .action-btn {
+    height: 30px;
+    min-width: 30px;
+    padding: 0 8px;
+    background: rgba(8,8,8,0.85);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+  }
+  .action-btn:hover { background: var(--accent); color: #080808; border-color: var(--accent); }
+  .action-btn.liked { color: #e74c3c !important; border-color: #e74c3c !important; }
+  .action-btn.liked:hover { background: #e74c3c; color: white !important; }
+
+  /* LOADING */
+  .loading {
+    padding: 80px 48px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .loading-dot {
+    display: inline-block;
+    animation: blink 1.2s infinite;
+  }
+  .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100%{opacity:0} 40%{opacity:1} }
+
+  /* UPLOAD PANEL */
+  .upload-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .upload-panel.open { display: flex; }
+  .upload-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+  }
+  .upload-modal {
+    position: relative;
+    z-index: 10;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    width: 560px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+  }
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  .modal-close {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--red); color: var(--red); }
+
+  .drop-zone {
+    border: 1px dashed var(--border);
+    padding: 48px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .drop-zone:hover, .drop-zone.drag-over {
+    border-color: var(--accent);
+    background: rgba(232,200,122,0.04);
+  }
+  .drop-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+  .drop-icon { font-size: 32px; margin-bottom: 12px; display: block; color: var(--muted); }
+  .drop-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    line-height: 1.7;
+  }
+  .drop-text strong { color: var(--accent); }
+  .drop-preview { display: none; flex-direction: column; align-items: center; gap: 12px; }
+  .drop-preview.show { display: flex; }
+  .drop-preview-img { max-height: 160px; max-width: 100%; border: 1px solid var(--border); }
+  .drop-preview-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-input, .form-select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-input::placeholder { color: var(--muted); }
+  .form-input:focus, .form-select:focus { border-color: var(--accent); }
+
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    margin-top: 16px;
+    display: none;
+  }
+  .progress-bar.show { display: block; }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s;
+  }
+
+  .btn-submit {
+    width: 100%;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    background: var(--accent);
+    color: #080808;
+    border: none;
+    padding: 14px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.2s, opacity 0.2s;
+  }
+  .btn-submit:hover { background: var(--accent2); }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0,0,0,0.97);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-img {
+    max-width: 92vw;
+    max-height: 90vh;
+    object-fit: contain;
+    cursor: default;
+    box-shadow: 0 0 80px rgba(0,0,0,0.8);
+  }
+  .lightbox-info {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .lightbox-car {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    color: var(--text);
+  }
+  .lightbox-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.5);
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .lightbox-close:hover { border-color: white; color: white; }
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .lightbox-nav:hover { background: rgba(255,255,255,0.12); color: white; }
+  .lightbox-nav.prev { left: 24px; }
+  .lightbox-nav.next { right: 24px; }
+
+  /* EMPTY */
+  .empty-state { padding: 80px 48px; text-align: center; display: none; }
+  .empty-state.show { display: block; }
+  .empty-icon { font-size: 48px; margin-bottom: 20px; display: block; filter: grayscale(1); opacity: 0.4; }
+  .empty-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    line-height: 2;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 48px;
+    background: var(--surface2);
+    border: 1px solid var(--accent);
+    border-left: 3px solid var(--accent);
+    padding: 14px 20px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.error { border-color: var(--red); }
+  .toast-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .filters-bar, .gallery { padding-left: 20px; padding-right: 20px; }
+    .gallery { columns: 2 140px; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    EMPIRE SHOTS
+    <span>DRIVING EMPIRE · GALLERY</span>
+  </div>
+  <nav>
+    <button class="nav-link active" data-filter="all" onclick="setFilterFromNav(this)">Toutes</button>
+    <button class="nav-link" data-filter="shader" onclick="setFilterFromNav(this)">Shader</button>
+    <button class="nav-link" data-filter="vanilla" onclick="setFilterFromNav(this)">Vanilla</button>
+    <button class="nav-link" data-filter="ai" onclick="setFilterFromNav(this)">IA</button>
+  </nav>
+  <button class="btn-upload-header" onclick="openUpload()">+ Ajouter</button>
+</header>
+
+<section class="hero">
+  <div class="hero-label">Community Gallery</div>
+  <h1 class="hero-title">PURE<em>MACHINES</em></h1>
+  <p class="hero-sub">Les meilleurs clichés de la communauté. Shaders, vanilla ou IA — chaque shot raconte une histoire.</p>
+  <div class="hero-stats">
+    <div><div class="stat-val" id="stat-total">—</div><div class="stat-label">Photos</div></div>
+    <div><div class="stat-val" id="stat-shooters">—</div><div class="stat-label">Shooters</div></div>
+    <div><div class="stat-val" id="stat-likes">—</div><div class="stat-label">Likes</div></div>
+  </div>
+</section>
+
+<div class="filters-bar">
+  <button class="filter-chip active" data-filter="all" onclick="setFilterFromChip(this)">Tout voir</button>
+  <button class="filter-chip" data-filter="shader" onclick="setFilterFromChip(this)">🔵 Shader</button>
+  <button class="filter-chip" data-filter="vanilla" onclick="setFilterFromChip(this)">🟡 Vanilla</button>
+  <button class="filter-chip" data-filter="ai" onclick="setFilterFromChip(this)">🟣 IA Enhanced</button>
+  <select class="sort-select" onchange="currentSort = this.value; render()">
+    <option value="recent">Plus récentes</option>
+    <option value="likes">Plus likées</option>
+    <option value="author">Par auteur</option>
+  </select>
+</div>
+
+<div class="gallery" id="gallery">
+  <div class="loading" style="column-span:all">
+    Chargement<span class="loading-dot">.</span><span class="loading-dot">.</span><span class="loading-dot">.</span>
+  </div>
+</div>
+<div class="empty-state" id="empty-state">
+  <span class="empty-icon">📷</span>
+  <div class="empty-text">Aucune photo pour le moment<br>Sois le premier à shooter</div>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="upload-panel" id="upload-panel">
+  <div class="upload-backdrop" onclick="closeUpload()"></div>
+  <div class="upload-modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">NOUVEAU SHOT</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.12em;margin-top:4px">AJOUTER UNE PHOTO</div>
+      </div>
+      <button class="modal-close" onclick="closeUpload()">✕</button>
+    </div>
+
+    <div class="drop-zone" id="drop-zone">
+      <input type="file" accept="image/*" id="file-input" onchange="handleFile(this.files[0])">
+      <div id="drop-placeholder">
+        <span class="drop-icon">⬆</span>
+        <div class="drop-text"><strong>Clique ou glisse</strong> ta photo ici<br>JPG, PNG, WEBP — max 20 MB</div>
+      </div>
+      <div class="drop-preview" id="drop-preview">
+        <img class="drop-preview-img" id="preview-img" src="" alt="">
+        <div class="drop-preview-name" id="preview-name"></div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Voiture</label>
+        <input class="form-input" id="input-car" type="text" placeholder="Lambo Urus, GT-R...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Auteur</label>
+        <input class="form-input" id="input-author" type="text" placeholder="Ton pseudo Roblox">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:0">
+      <label class="form-label">Type de rendu</label>
+      <select class="form-select" id="input-type">
+        <option value="vanilla">🟡 Vanilla — sans shaders</option>
+        <option value="shader">🔵 Shader — avec shaders</option>
+        <option value="ai">🟣 IA Enhanced — retouche IA</option>
+      </select>
+    </div>
+
+    <div class="progress-bar" id="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <button class="btn-submit" id="btn-submit" onclick="submitPhoto()">PUBLIER LE SHOT →</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-nav prev" onclick="event.stopPropagation();lightboxNav(-1)">‹</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
+  <button class="lightbox-nav next" onclick="event.stopPropagation();lightboxNav(1)">›</button>
+  <div class="lightbox-info">
+    <div class="lightbox-car" id="lightbox-car"></div>
+    <div class="lightbox-meta" id="lightbox-meta"></div>
+  </div>
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toast-icon">✓</span>
+  <span class="toast-text" id="toast-text"></span>
+</div>
+
+<script>
+// ————————————————————————————————————————————
+// FINGERPRINT — identifiant persistant multi-navigateur
+// Basé sur des caractéristiques stables de la machine
+// ————————————————————————————————————————————
+async function getFingerprint() {
+  // On essaie d'abord localStorage pour la cohérence
+  let fp = null;
+  try { fp = localStorage.getItem('es_fp'); } catch {}
+  if (fp) return fp;
+
+  // Génère un fingerprint basé sur des données machine stables
+  const components = [
+    navigator.userAgent,
+    navigator.language,
+    navigator.hardwareConcurrency,
+    navigator.platform,
+    screen.width + 'x' + screen.height,
+    screen.colorDepth,
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+    navigator.deviceMemory || '',
+  ];
+
+  // Canvas fingerprint
+  try {
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    ctx.textBaseline = 'top';
+    ctx.font = '14px Arial';
+    ctx.fillStyle = '#f60';
+    ctx.fillRect(125, 1, 62, 20);
+    ctx.fillStyle = '#069';
+    ctx.fillText('Empire Shots 🏎', 2, 15);
+    components.push(c.toDataURL());
+  } catch {}
+
+  const str = components.join('||');
+  // Hash SHA-256 via SubtleCrypto
+  const msgBuffer = new TextEncoder().encode(str);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  fp = hashArray.map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+
+  try { localStorage.setItem('es_fp', fp); } catch {}
+  return fp;
+}
+
+// ————————————————————————————————————————————
+// STATE
+// ————————————————————————————————————————————
+let photos = [];
+let currentFilter = 'all';
+let currentSort = 'recent';
+let lightboxIndex = 0;
+let selectedFile = null;
+let userFingerprint = null;
+
+// ————————————————————————————————————————————
+// API
+// ————————————————————————————————————————————
+const API = '';
+
+async function apiFetch(method, path, body, isFormData) {
+  const opts = { method, headers: {} };
+  if (body && !isFormData) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  } else if (isFormData) {
+    opts.body = body; // FormData — pas de Content-Type header (browser le gère)
+  }
+  const res = await fetch(API + path, opts);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+async function loadPhotos() {
+  try {
+    photos = await apiFetch('GET', '/api/photos');
+    render();
+  } catch (e) {
+    document.getElementById('gallery').innerHTML =
+      `<div style="column-span:all;padding:80px 0;text-align:center;font-family:'Space Mono',monospace;font-size:10px;color:#c0392b;letter-spacing:0.15em;text-transform:uppercase">
+        Impossible de contacter le serveur<br>
+        <span style="color:var(--muted);margin-top:8px;display:block">Lance node server.js puis recharge la page</span>
+      </div>`;
+  }
+}
+
+// ————————————————————————————————————————————
+// RENDER
+// ————————————————————————————————————————————
+function getFiltered() {
+  let f = photos.filter(p => currentFilter === 'all' || p.type === currentFilter);
+  if (currentSort === 'likes') f.sort((a, b) => b.likes - a.likes);
+  else if (currentSort === 'recent') f.sort((a, b) => new Date(b.date) - new Date(a.date));
+  else f.sort((a, b) => a.author.localeCompare(b.author));
+  return f;
+}
+
+function render() {
+  const filtered = getFiltered();
+  const gallery = document.getElementById('gallery');
+  const empty = document.getElementById('empty-state');
+
+  if (filtered.length === 0) {
+    gallery.innerHTML = '';
+    empty.classList.add('show');
+    updateStats();
+    return;
+  }
+
+  empty.classList.remove('show');
+
+  gallery.innerHTML = filtered.map((p, i) => {
+    const isLiked = userFingerprint && p.likedBy && p.likedBy.includes(userFingerprint);
+    const tagClass = p.type === 'shader' ? 'tag-shader' : p.type === 'ai' ? 'tag-ai' : 'tag-vanilla';
+    const tagLabel = p.type === 'shader' ? 'Shader' : p.type === 'ai' ? 'IA' : 'Vanilla';
+    return `
+      <div class="photo-card" style="animation-delay:${i * 0.04}s" data-id="${p.id}">
+        <img src="/Images/${p.filename}" alt="${p.car}" loading="lazy" onclick="openLightbox('${p.id}')">
+        <div class="photo-overlay" onclick="openLightbox('${p.id}')">
+          <div class="photo-car-name">${p.car}</div>
+          <div class="photo-meta">
+            <div class="photo-author">@${p.author}</div>
+            <div class="photo-tag ${tagClass}">${tagLabel}</div>
+          </div>
+        </div>
+        <div class="photo-actions">
+          <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation();toggleLike('${p.id}')">
+            ♥ ${p.likes}
+          </button>
+          <button class="action-btn" onclick="event.stopPropagation();deletePhoto('${p.id}')" title="Supprimer">✕</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  updateStats();
+}
+
+function updateStats() {
+  const shooters = new Set(photos.map(p => p.author)).size;
+  const totalLikes = photos.reduce((s, p) => s + p.likes, 0);
+  document.getElementById('stat-total').textContent = photos.length;
+  document.getElementById('stat-shooters').textContent = shooters;
+  document.getElementById('stat-likes').textContent = totalLikes;
+}
+
+// ————————————————————————————————————————————
+// FILTERS
+// ————————————————————————————————————————————
+function setFilterFromNav(el) {
+  currentFilter = el.dataset.filter;
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.filter-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.filter === currentFilter);
+  });
+  render();
+}
+
+function setFilterFromChip(el) {
+  currentFilter = el.dataset.filter;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(n => {
+    n.classList.toggle('active', n.dataset.filter === currentFilter);
+  });
+  render();
+}
+
+// ————————————————————————————————————————————
+// LIKE
+// ————————————————————————————————————————————
+async function toggleLike(id) {
+  if (!userFingerprint) { toast('Fingerprint non disponible', true); return; }
+  try {
+    const res = await apiFetch('POST', `/api/photos/${id}/like`, { fingerprint: userFingerprint });
+    // Mise à jour locale immédiate
+    const p = photos.find(x => x.id === id);
+    if (p) {
+      p.likes = res.likes;
+      if (res.liked) {
+        if (!p.likedBy) p.likedBy = [];
+        p.likedBy.push(userFingerprint);
+      } else {
+        p.likedBy = p.likedBy.filter(f => f !== userFingerprint);
+      }
+    }
+    render();
+  } catch (e) {
+    toast('Erreur like : ' + e.message, true);
+  }
+}
+
+// ————————————————————————————————————————————
+// DELETE
+// ————————————————————————————————————————————
+async function deletePhoto(id) {
+  if (!confirm('Supprimer cette photo ?')) return;
+  try {
+    await apiFetch('DELETE', `/api/photos/${id}`);
+    photos = photos.filter(p => p.id !== id);
+    render();
+    toast('Photo supprimée');
+  } catch (e) {
+    toast('Erreur : ' + e.message, true);
+  }
+}
+
+// ————————————————————————————————————————————
+// UPLOAD
+// ————————————————————————————————————————————
+function openUpload() {
+  document.getElementById('upload-panel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeUpload() {
+  document.getElementById('upload-panel').classList.remove('open');
+  document.body.style.overflow = '';
+  resetForm();
+}
+function resetForm() {
+  selectedFile = null;
+  document.getElementById('file-input').value = '';
+  document.getElementById('drop-placeholder').style.display = '';
+  document.getElementById('drop-preview').classList.remove('show');
+  document.getElementById('input-car').value = '';
+  document.getElementById('input-author').value = '';
+  document.getElementById('input-type').value = 'vanilla';
+  setProgress(0);
+  document.getElementById('progress-bar').classList.remove('show');
+  document.getElementById('btn-submit').disabled = false;
+  document.getElementById('btn-submit').textContent = 'PUBLIER LE SHOT →';
+}
+
+function handleFile(file) {
+  if (!file) return;
+  selectedFile = file;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    document.getElementById('preview-img').src = e.target.result;
+    document.getElementById('preview-name').textContent = file.name + ' · ' + (file.size / 1024 / 1024).toFixed(1) + ' MB';
+    document.getElementById('drop-placeholder').style.display = 'none';
+    document.getElementById('drop-preview').classList.add('show');
+  };
+  reader.readAsDataURL(file);
+}
+
+// Drag & drop
+const dz = document.getElementById('drop-zone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+dz.addEventListener('drop', e => {
+  e.preventDefault();
+  dz.classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f && f.type.startsWith('image/')) handleFile(f);
+});
+
+function setProgress(pct) {
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+async function submitPhoto() {
+  const car = document.getElementById('input-car').value.trim();
+  const author = document.getElementById('input-author').value.trim();
+  const type = document.getElementById('input-type').value;
+
+  if (!selectedFile) { toast('Ajoute une photo d\'abord !', true); return; }
+  if (!car) { toast('Indique le nom de la voiture', true); return; }
+  if (!author) { toast('Indique ton pseudo', true); return; }
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.textContent = 'ENVOI EN COURS...';
+  document.getElementById('progress-bar').classList.add('show');
+  setProgress(20);
+
+  const formData = new FormData();
+  formData.append('photo', selectedFile, selectedFile.name);
+  formData.append('car', car);
+  formData.append('author', author);
+  formData.append('type', type);
+
+  try {
+    setProgress(50);
+    // XHR pour avoir la progression réelle
+    const newPhoto = await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/photos');
+      xhr.upload.onprogress = e => {
+        if (e.lengthComputable) setProgress(20 + (e.loaded / e.total) * 70);
+      };
+      xhr.onload = () => {
+        if (xhr.status === 201) resolve(JSON.parse(xhr.responseText));
+        else reject(new Error(JSON.parse(xhr.responseText).error || 'Erreur serveur'));
+      };
+      xhr.onerror = () => reject(new Error('Erreur réseau'));
+      xhr.send(formData);
+    });
+
+    setProgress(100);
+    photos.unshift(newPhoto);
+    setTimeout(() => {
+      closeUpload();
+      render();
+      toast('Shot publié ! 🔥');
+    }, 400);
+
+  } catch (e) {
+    toast('Erreur upload : ' + e.message, true);
+    btn.disabled = false;
+    btn.textContent = 'PUBLIER LE SHOT →';
+    setProgress(0);
+  }
+}
+
+// ————————————————————————————————————————————
+// LIGHTBOX
+// ————————————————————————————————————————————
+function openLightbox(id) {
+  const filtered = getFiltered();
+  lightboxIndex = filtered.findIndex(p => p.id === id);
+  showAt(lightboxIndex);
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lightboxNav(dir) {
+  const filtered = getFiltered();
+  lightboxIndex = (lightboxIndex + dir + filtered.length) % filtered.length;
+  showAt(lightboxIndex);
+}
+function showAt(i) {
+  const p = getFiltered()[i];
+  if (!p) return;
+  document.getElementById('lightbox-img').src = `/Images/${p.filename}`;
+  document.getElementById('lightbox-car').textContent = p.car;
+  document.getElementById('lightbox-meta').textContent =
+    `@${p.author} · ${p.type.toUpperCase()} · ♥ ${p.likes}`;
+}
+
+// ————————————————————————————————————————————
+// KEYBOARD
+// ————————————————————————————————————————————
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLightbox(); closeUpload(); }
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key === 'ArrowLeft') lightboxNav(-1);
+    if (e.key === 'ArrowRight') lightboxNav(1);
+  }
+});
+
+// ————————————————————————————————————————————
+// TOAST
+// ————————————————————————————————————————————
+let toastTimer;
+function toast(msg, isError) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  document.getElementById('toast-icon').textContent = isError ? '✕' : '✓';
+  t.classList.toggle('error', !!isError);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ————————————————————————————————————————————
+// INIT
+// ————————————————————————————————————————————
+(async () => {
+  userFingerprint = await getFingerprint();
+  await loadPhotos();
+})();
+</script>
+</body>
+</html>
